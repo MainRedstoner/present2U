@@ -3,8 +3,9 @@
 一个送给她的静态网页礼物。  
 没有后端、没有数据库，纯 HTML/CSS/JS，放到 Git 仓库就能被看到。
 
-## 仓库地址
+## 在线预览
 
+- GitHub Pages：https://mainredstoner.github.io/present2U/
 - 主仓库：https://cnb.cool/MainR256/present2U
 - 镜像：https://github.com/MainRedstoner/present2U
 
@@ -22,7 +23,8 @@ python -m http.server 8000
 - Git 仓库：`main` 分支，已设置两个 remote：
   - `origin` → cnb.cool
   - `github` → GitHub
-- 纯静态页面，可托管到 GitHub Pages / cnb.cool 静态站点。
+- GitHub Pages 使用 `gh-pages` 分支发布。
+- 纯静态页面，也可托管到 cnb.cool / 其他静态站点。
 
 ## 后续想加什么
 
