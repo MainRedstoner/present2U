@@ -23,7 +23,7 @@ python -m http.server 8000
 - Git 仓库：`main` 分支，已设置两个 remote：
   - `origin` → cnb.cool
   - `github` → GitHub
-- GitHub Pages 使用 `gh-pages` 分支发布。
+- GitHub Pages 使用 `gh-pages` 分支发布，推送 `main` 后由 Actions 自动同步。
 - 纯静态页面，也可托管到 cnb.cool / 其他静态站点。
 
 ## 后续想加什么
