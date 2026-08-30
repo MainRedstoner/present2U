@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我回家了吗？ · present2U</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="index.html">← 回到主页</a>
+
+    <section class="section status-box">
+      <h2>🏠 我回家了吗？</h2>
+      <p class="status-text loading" id="status-text">正在敲门……</p>
+      <div class="btn-row">
+        <button class="btn" id="check-btn">再探一次</button>
+        <a class="btn secondary" href="https://frp-gap.com:20687/" target="_blank" rel="noopener">直接跳转过去 ↗</a>
+      </div>
+      <p class="status-hint">
+        手机如果提示连不上，通常是这个服务器的 HTTPS 证书还没被手机信任，不代表服务器真的不在线。
+        可以先点「直接跳转」→ 在证书警告里选择继续访问 → 再回到这里点「再探一次」。
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>📖 基础 Linux 教程</h2>
+      <p>下面这些是最常用、也最不容易出错的命令，够日常折腾服务器用了。</p>
+
+      <h3>文件和目录</h3>
+      <div class="command-grid">
+        <div class="command"><code>ls</code><span>列出当前目录内容</span></div>
+        <div class="command"><code>cd 目录</code><span>切换目录</span></div>
+        <div class="command"><code>pwd</code><span>显示当前所在路径</span></div>
+        <div class="command"><code>mkdir 名字</code><span>创建目录</span></div>
+        <div class="command"><code>rm 文件</code><span>删除文件（小心！）</span></div>
+        <div class="command"><code>cp / mv</code><span>复制 / 移动文件</span></div>
+        <div class="command"><code>cat 文件</code><span>查看文件内容</span></div>
+        <div class="command"><code>nano 文件</code><span>简单编辑文件</span></div>
+      </div>
+
+      <h3>查看状态</h3>
+      <div class="command-grid">
+        <div class="command"><code>ps aux</code><span>查看所有进程</span></div>
+        <div class="command"><code>top</code><span>实时资源占用</span></div>
+        <div class="command"><code>df -h</code><span>查看磁盘空间</span></div>
+        <div class="command"><code>free -h</code><span>查看内存</span></div>
+        <div class="command"><code>ping 地址</code><span>测试网络通不通</span></div>
+        <div class="command"><code>curl 地址</code><span>发 HTTP 请求</span></div>
+      </div>
+
+      <h3>权限和安装</h3>
+      <div class="command-grid">
+        <div class="command"><code>sudo 命令</code><span>用管理员权限执行</span></div>
+        <div class="command"><code>chmod +x 文件</code><span>给文件加执行权限</span></div>
+        <div class="command"><code>apt install 软件</code><span>Debian/Ubuntu 安装软件</span></div>
+        <div class="command"><code>systemctl status 服务</code><span>查看服务状态</span></div>
+      </div>
+
+      <h3>远程和 Git</h3>
+      <div class="command-grid">
+        <div class="command"><code>ssh 用户@地址</code><span>远程登录服务器</span></div>
+        <div class="command"><code>scp 文件 用户@地址:路径</code><span>远程传文件</span></div>
+        <div class="command"><code>git clone 地址</code><span>克隆仓库</span></div>
+        <div class="command"><code>git status</code><span>查看仓库状态</span></div>
+      </div>
+    </section>
+
+    <footer>回到 <a href="index.html">主页</a> · present2U</footer>
+  </main>
+
+  <script>
+    const TARGET = "https://frp-gap.com:20687/";
+    const statusText = document.getElementById("status-text");
+
+    async function check() {
+      statusText.className = "status-text loading";
+      statusText.textContent = "正在敲门……";
+
+      // 第一次尝试正常读取响应
+      try {
+        const res = await fetch(TARGET, { cache: "no-store" });
+        const text = await res.text();
+        const title = (text.match(/<title>([^<]*)<\/title>/i) || [])[1] || "（未识别到标题）";
+        statusText.className = "status-text ok";
+        statusText.textContent = `✅ 服务在线！HTTP ${res.status} · ${title}\n服务器都开着，这家伙肯定在线，不理你就是在装死。`;
+        return;
+      } catch (_) {
+        // 跨域或无法读取，改用 no-cors 探测网络可达性
+      }
+
+      try {
+        await fetch(TARGET, { mode: "no-cors", cache: "no-store" });
+        statusText.className = "status-text ok";
+        statusText.textContent = "✅ 服务在线！但浏览器跨域限制，读不到具体内容。\n服务器都开着，这家伙肯定在线，不理你就是在装死。";
+      } catch (_) {
+        statusText.className = "status-text bad";
+        statusText.textContent = "⚠️ 暂时无法安全确认。\n手机端常见原因是服务器 HTTPS 证书未受信任，不代表服务器一定不在线。";
+      }
+    }
+
+    document.getElementById("check-btn").addEventListener("click", check);
+    check();
+  </script>
+  <script src="pet.js"></script>
+</body>
+</html>
